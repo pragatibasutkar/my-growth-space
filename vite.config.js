@@ -24,6 +24,25 @@ export default defineConfig({
         theme_color: '#e0d4fc',
         background_color: '#fffdf8',
         categories: ['lifestyle', 'productivity', 'health'],
+        lang: 'en',
+        prefer_related_applications: false,
+        // Shown in Android's richer "Install app" sheet (and on desktop Chrome).
+        screenshots: [
+          {
+            src: 'screenshots/dashboard-mobile.jpg',
+            sizes: '424x917',
+            type: 'image/jpeg',
+            form_factor: 'narrow',
+            label: 'Your day at a glance: habits, mood and goals',
+          },
+          {
+            src: 'screenshots/dashboard-desktop.jpg',
+            sizes: '800x500',
+            type: 'image/jpeg',
+            form_factor: 'wide',
+            label: 'My Growth Space dashboard on a larger screen',
+          },
+        ],
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
