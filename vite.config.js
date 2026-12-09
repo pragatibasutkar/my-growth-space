@@ -2,9 +2,70 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+const SINGLE_FILE_NAME = 'My-Growth-Space.html'
+const logoDataUrl = () =>
+  'data:image/svg+xml,' + encodeURIComponent(readFileSync(new URL('./public/logo.svg', import.meta.url), 'utf8'))
+
+// Puts all the JavaScript and CSS inside the HTML page itself, so the whole app is
+// one file you can double-click, email or copy to a phone. Used by `npm run build:single`.
+function singleFilePlugin() {
+  const escapeScript = (code) => code.replace(/<\/script/gi, '<\\/script')
+  return {
+    name: 'my-growth-space-single-file',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const page = bundle['index.html']
+      let html = String(page.source)
+      for (const [name, file] of Object.entries(bundle)) {
+        if (file.type === 'chunk') {
+          html = html.replace(
+            new RegExp(`<script type="module"[^>]*src="[^"]*${name}"[^>]*></script>`),
+            () => `<script type="module">${escapeScript(file.code)}</script>`,
+          )
+          delete bundle[name]
+        } else if (name.endsWith('.css')) {
+          html = html.replace(new RegExp(`<link rel="stylesheet"[^>]*href="[^"]*${name}"[^>]*>`), () => `<style>${file.source}</style>`)
+          delete bundle[name]
+        }
+      }
+      // Icons: swap the separate icon files for the logo embedded in the page.
+      html = html
+        .replace(/\s*<link rel="(?:icon|apple-touch-icon)"[^>]*>/g, '')
+        .replace('</title>', `</title>\n    <link rel="icon" type="image/svg+xml" href="${logoDataUrl()}" />`)
+      page.source = html
+      page.fileName = SINGLE_FILE_NAME
+    },
+  }
+}
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // Single-file version: one HTML file that opens straight from disk, no server needed.
+  if (mode === 'single') {
+    return {
+      base: './',
+      publicDir: false,
+      plugins: [react(), tailwindcss(), singleFilePlugin()],
+      resolve: {
+        alias: {
+          'virtual:pwa-register/react': fileURLToPath(new URL('./src/singlefile/pwa-register-stub.js', import.meta.url)),
+        },
+      },
+      define: { 'import.meta.env.VITE_LOGO_URL': JSON.stringify(logoDataUrl()) },
+      build: {
+        outDir: 'standalone',
+        emptyOutDir: true,
+        assetsInlineLimit: 100_000_000,
+        cssCodeSplit: false,
+        modulePreload: false,
+      },
+    }
+  }
+
+  return {
   plugins: [
     react(),
     tailwindcss(),
@@ -77,4 +138,5 @@ export default defineConfig({
       },
     }),
   ],
+  }
 })

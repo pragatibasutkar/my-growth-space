@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Growth Space — Project Report</title>
+<style>
+  :root {
+    --lav-50:#f7f3ff; --lav-100:#efe7ff; --lav-200:#e0d4fc; --lav-300:#c9b6f5; --lav-500:#9b7fe0; --lav-600:#7c5fc9; --lav-700:#5f479e;
+    --blush-50:#fff4f7; --blush-100:#ffe4ec; --blush-300:#fbb3c8; --blush-600:#c9557a;
+    --cream-50:#fffdf8; --cream-100:#fdf7ea; --cream-200:#f8eed8;
+    --ink:#3d3552; --muted:#6e6683; --line:#ece6f5;
+    --radius:20px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; color:var(--ink); line-height:1.6;
+    font-family:"Poppins","Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(160deg,var(--lav-50) 0%,var(--cream-50) 45%,var(--blush-50) 100%) fixed;
+  }
+  .wrap { max-width:1040px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero {
+    display:flex; gap:20px; align-items:center; flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--lav-200),var(--blush-100));
+    border-radius:28px; padding:28px; box-shadow:0 10px 30px -18px rgba(95,71,158,.45);
+  }
+  .logo {
+    width:72px; height:72px; border-radius:22px; flex-shrink:0;
+    background:linear-gradient(135deg,var(--lav-300),var(--blush-300));
+    display:grid; place-items:center; font-size:34px; color:#fff;
+  }
+  header h1 { margin:0; font-size:clamp(1.6rem,4vw,2.3rem); color:var(--lav-700); }
+  header p { margin:4px 0 0; color:var(--muted); }
+  .pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .pill { background:rgba(255,255,255,.75); border-radius:999px; padding:4px 12px; font-size:.8rem; font-weight:500; color:var(--lav-700); }
+  nav.toc {
+    position:sticky; top:0; z-index:5; margin:20px 0 8px; padding:10px 0;
+    background:rgba(255,253,248,.85); backdrop-filter:blur(8px);
+    display:flex; gap:8px; overflow-x:auto; scrollbar-width:none;
+  }
+  nav.toc a {
+    white-space:nowrap; text-decoration:none; font-size:.82rem; font-weight:500;
+    color:var(--lav-700); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 14px;
+  }
+  nav.toc a:hover { background:var(--lav-100); }
+  section { margin-top:36px; scroll-margin-top:64px; }
+  h2 { font-size:1.35rem; margin:0 0 14px; color:var(--lav-700); display:flex; align-items:center; gap:10px; }
+  h2 .n { font-size:.75rem; background:var(--lav-200); color:var(--lav-700); border-radius:999px; padding:2px 10px; }
+  h3 { margin:0 0 6px; font-size:1.02rem; }
+  .card { background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:0 6px 20px -16px rgba(61,53,82,.35); }
+  .grid { display:grid; gap:14px; }
+  .g2 { grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .g3 { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .g4 { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+  .stat { text-align:left; }
+  .stat .v { font-size:1.7rem; font-weight:600; color:var(--lav-700); line-height:1.2; }
+  .stat .l { font-size:.82rem; color:var(--muted); }
+  ul { margin:6px 0 0; padding-left:20px; }
+  li { margin:3px 0; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  .tag { display:inline-block; font-size:.72rem; font-weight:600; border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:middle; }
+  .t-new { background:var(--blush-100); color:var(--blush-600); }
+  .t-ok { background:#e5f6ec; color:#2f7a4f; }
+  .t-note { background:var(--cream-200); color:#8a6a1f; }
+  .page-card h3 { display:flex; align-items:center; gap:8px; }
+  .page-card .route { font-family:Consolas,monospace; font-size:.75rem; color:var(--lav-600); background:var(--lav-50); border-radius:6px; padding:1px 6px; margin-left:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+  .table-scroll { overflow-x:auto; }
+  code, pre { font-family:Consolas,"Cascadia Code",monospace; }
+  code { background:var(--lav-50); color:var(--lav-700); padding:1px 6px; border-radius:6px; font-size:.86em; }
+  pre { background:#2f2943; color:#efe7ff; padding:16px; border-radius:14px; overflow-x:auto; font-size:.84rem; line-height:1.5; margin:8px 0 0; }
+  .steps { counter-reset:s; list-style:none; padding:0; }
+  .steps li { counter-increment:s; position:relative; padding-left:40px; margin:10px 0; }
+  .steps li::before {
+    content:counter(s); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%;
+    background:var(--lav-200); color:var(--lav-700); font-weight:600; font-size:.85rem; display:grid; place-items:center;
+  }
+  .timeline { position:relative; padding-left:22px; }
+  .timeline::before { content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:var(--lav-200); }
+  .tl { position:relative; margin-bottom:14px; }
+  .tl::before { content:""; position:absolute; left:-21px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--blush-300); border:2px solid #fff; }
+  .swatches { display:flex; flex-wrap:wrap; gap:10px; }
+  .sw { display:flex; align-items:center; gap:8px; font-size:.8rem; }
+  .sw i { width:28px; height:28px; border-radius:9px; border:1px solid rgba(0,0,0,.06); display:block; }
+  footer { margin-top:48px; text-align:center; color:var(--muted); font-size:.82rem; }
+  @media print { nav.toc { display:none; } body { background:#fff; } .card { box-shadow:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="logo">✦</div>
+  <div style="flex:1;min-width:240px">
+    <h1>My Growth Space</h1>
+    <p>Project report: everything built so far, how it works, and how to run it.</p>
+    <div class="pills">
+      <span class="pill">📅 9 December 2026</span>
+      <span class="pill">👩‍💻 Pragati</span>
+      <span class="pill">⚛️ React + Vite + Tailwind</span>
+      <span class="pill">📱 Installable PWA</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#glance">At a glance</a>
+  <a href="#stack">Tech stack</a>
+  <a href="#setup">Setup</a>
+  <a href="#pages">Pages</a>
+  <a href="#routine">Daily Routine</a>
+  <a href="#pwa">PWA</a>
+  <a href="#design">Design</a>
+  <a href="#data">Data</a>
+  <a href="#testing">Testing &amp; fixes</a>
+  <a href="#git">Git history</a>
+  <a href="#files">Files</a>
+  <a href="#commands">Commands</a>
+  <a href="#notes">Notes</a>
+</nav>
+
+<!-- AT A GLANCE -->
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="grid g4">
+    <div class="card stat"><div class="v">6</div><div class="l">Pages built</div></div>
+    <div class="card stat"><div class="v">28</div><div class="l">Source files in <code>src/</code></div></div>
+    <div class="card stat"><div class="v">3</div><div class="l">Git commits</div></div>
+    <div class="card stat"><div class="v">✓</div><div class="l">Build passes · works offline</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Current status</h3>
+    <ul>
+      <li>All six pages are complete and working: Dashboard, Routine, Goals, Habits, Journal and Mood. <span class="tag t-ok">Done</span></li>
+      <li>The app installs on Android as a PWA and works with no internet connection. <span class="tag t-ok">Done</span></li>
+      <li>All work is committed on <code>main</code>. Nothing is uncommitted. <span class="tag t-ok">Clean</span></li>
+      <li>The project is saved only on this computer: there's no GitHub repository and it isn't deployed yet. <span class="tag t-note">Local only</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <h2>Tech stack</h2>
+  <div class="card table-scroll">
+    <table>
+      <tr><th>Tool</th><th>Version</th><th>What it does</th></tr>
+      <tr><td>Node.js / npm</td><td>26.14.0 / 11.21.3</td><td>Runs the tools and installs packages</td></tr>
+      <tr><td>React</td><td>19.3</td><td>Builds the user interface from components</td></tr>
+      <tr><td>Vite</td><td>8.4</td><td>Fast dev server and production build</td></tr>
+      <tr><td>Tailwind CSS</td><td>4.3 (via <code>@tailwindcss/vite</code>)</td><td>Styling with utility classes and a custom pastel theme</td></tr>
+      <tr><td>React Router</td><td>7.18</td><td>Moves between pages without reloading</td></tr>
+      <tr><td>lucide-react</td><td>1.89</td><td>Icons</td></tr>
+      <tr><td>vite-plugin-pwa</td><td>2.0</td><td>Makes the app installable and offline-ready</td></tr>
+      <tr><td>@vite-pwa/assets-generator</td><td>2.0</td><td>Creates all app icon sizes from one logo</td></tr>
+      <tr><td>oxlint</td><td>1.94</td><td>Checks the code for mistakes</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section id="setup">
+  <h2>How the project was set up</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><strong>Checked Node.js and npm.</strong> Both were installed (Node 26.14.0, npm 11.21.3).</li>
+      <li><strong>Created the React + Vite project.</strong> The folder name has capital letters, which npm doesn't allow in package names, so the project was created in a <code>my-growth-space</code> subfolder and then moved into the main folder.</li>
+      <li><strong>Installed dependencies</strong> with <code>npm install</code>.</li>
+      <li><strong>Configured Tailwind CSS v4</strong> through its Vite plugin, with the pastel colours defined in <code>src/index.css</code>.</li>
+      <li><strong>Started the dev server</strong> at <code>http://localhost:5173</code>.</li>
+      <li><strong>Built the pages one by one:</strong> Dashboard → Goals → Habits → Journal → Mood → Daily Routine.</li>
+      <li><strong>Added PWA support</strong> (installable, offline, icons, update prompt).</li>
+      <li><strong>Saved to Git</strong> with a local identity for this project only.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- PAGES -->
+<section id="pages">
+  <h2>Pages and features <span class="n">6 pages</span></h2>
+  <div class="grid g2">
+    <div class="card page-card">
+      <h3>🏠 Dashboard <span class="route">/</span></h3>
+      <ul>
+        <li>Greeting by time of day (Good morning / afternoon / evening) and today's date</li>
+        <li>"Up next" link showing the next routine step and today's progress <span class="tag t-new">New</span></li>
+        <li>Stat cards: habits done today, day streak, average goal progress, journal entries</li>
+        <li>Today's habits, ticked off right on the dashboard</li>
+        <li>Goal progress, mood check-in and a daily affirmation</li>
+      </ul>
+    </div>
+    <div class="card page-card">
+      <h3>⏰ Daily Routine <span class="route">/routine</span> <span class="tag t-new">New</span></h3>
+      <ul>
+        <li>Timeline of steps grouped into Morning, Afternoon and Evening</li>
+        <li>Tick steps off; "Now" and "Up next" badges move with the clock</li>
+        <li>Steps can repeat every day, on weekdays, weekends or chosen days</li>
+        <li>Mon–Sun day picker and a weekly completion chart</li>
+        <li>Add, edit and delete steps</li>
+      </ul>
+      <p class="muted">Details in the <a href="#routine">Daily Routine</a> section.</p>
+    </div>
+    <div class="card page-card">
+      <h3>🎯 Goals <span class="route">/goals</span></h3>
+      <ul>
+        <li>Create goals with a category, target date and step-by-step milestones</li>
+        <li>Progress bar calculated from completed steps</li>
+        <li>"Days left" countdown to the target date</li>
+        <li>Filter by category or status; edit and delete goals</li>
+      </ul>
+    </div>
+    <div class="card page-card">
+      <h3>✅ Habits <span class="route">/habits</span></h3>
+      <ul>
+        <li>Daily habits with an emoji and a tick-off circle</li>
+        <li>Streak counter for each habit</li>
+        <li>Best-streak summary and history of past days</li>
+        <li>Add, edit and delete habits</li>
+      </ul>
+    </div>
+    <div class="card page-card">
+      <h3>📖 Journal <span class="route">/journal</span></h3>
+      <ul>
+        <li>Write entries with a title, tags and a mood</li>
+        <li>Writing prompts when you don't know where to start</li>
+        <li>Word count for each entry</li>
+        <li>Search and filter entries, grouped by month; edit and delete entries</li>
+      </ul>
+    </div>
+    <div class="card page-card">
+      <h3>😊 Mood <span class="route">/mood</span></h3>
+      <ul>
+        <li>Daily check-in on a 1–5 scale with emoji faces</li>
+        <li>Add feelings, what affected your mood, and a note</li>
+        <li>30-day mood trend and history</li>
+        <li>Change or clear any day's entry</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Shared layout</h3>
+    <ul>
+      <li><strong>Desktop:</strong> a sidebar with the logo, all six pages, and an Install button when the app can be installed.</li>
+      <li><strong>Phone:</strong> a top bar plus a bottom tab bar with 6 tabs (Home, Routine, Goals, Habits, Journal, Mood). "Dashboard" is shortened to "Home" there so every label fits.</li>
+      <li>Unknown addresses fall back to the Dashboard.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section id="routine">
+  <h2>Daily Routine Manager <span class="tag t-new">Latest</span></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>What you can do</h3>
+      <ul>
+        <li><strong>Follow your day:</strong> steps sorted by time into ☀️ Morning (before 12 pm), 🌤️ Afternoon (12–5 pm) and 🌙 Evening.</li>
+        <li><strong>Tick steps off</strong>, with done/total shown for each section.</li>
+        <li><strong>Now / Up next:</strong> the current step gets a pink "Now" badge and the next one "Up next". They update every 30 seconds.</li>
+        <li><strong>Repeat days:</strong> every day, weekdays, weekends, or any days you pick.</li>
+        <li><strong>Other days:</strong> past days can still be ticked; future days are view-only until they arrive.</li>
+        <li><strong>Summary cards:</strong> done today, up next, and this week's completion %.</li>
+        <li><strong>"This week" chart:</strong> one bar per day; tap a bar to open that day.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The step form</h3>
+      <ul>
+        <li>Name, start time and length (from "just a moment" up to 2 hours)</li>
+        <li>"Every day" or "Choose days", with Weekdays / Weekends shortcuts</li>
+        <li>24 icons to choose from</li>
+        <li>Opens as a centred box on desktop and a bottom sheet on phones; Escape closes it</li>
+        <li>Changing a step's time moves it into the right section automatically</li>
+        <li>Deleting asks you to confirm first</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>12 starter steps</h3>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Time</th><th>Step</th><th>Length</th><th>Days</th></tr>
+        <tr><td>6:30 AM</td><td>💧 Wake up &amp; drink water</td><td>5 min</td><td>Every day</td></tr>
+        <tr><td>6:45 AM</td><td>🧘 Morning stretch</td><td>15 min</td><td>Every day</td></tr>
+        <tr><td>7:15 AM</td><td>🚿 Shower &amp; get ready</td><td>20 min</td><td>Every day</td></tr>
+        <tr><td>7:45 AM</td><td>🥣 Healthy breakfast</td><td>20 min</td><td>Every day</td></tr>
+        <tr><td>8:30 AM</td><td>📝 Plan the day</td><td>10 min</td><td>Weekdays</td></tr>
+        <tr><td>10:00 AM</td><td>🎨 Hobby &amp; self-care time</td><td>1 h</td><td>Weekends</td></tr>
+        <tr><td>1:00 PM</td><td>🥗 Lunch &amp; a short walk</td><td>30 min</td><td>Every day</td></tr>
+        <tr><td>4:00 PM</td><td>📚 Focus block</td><td>1 h</td><td>Weekdays</td></tr>
+        <tr><td>7:00 PM</td><td>🍲 Dinner</td><td>30 min</td><td>Every day</td></tr>
+        <tr><td>9:00 PM</td><td>✍️ Journal &amp; reflect</td><td>10 min</td><td>Every day</td></tr>
+        <tr><td>9:30 PM</td><td>📵 Screen-free wind down</td><td>30 min</td><td>Every day</td></tr>
+        <tr><td>10:30 PM</td><td>🌙 Lights out</td><td>—</td><td>Every day</td></tr>
+      </table>
+    </div>
+    <p class="muted">That makes 11 steps on a weekday and 10 on a weekend day. Change or remove any of them in the app.</p>
+  </div>
+</section>
+
+<!-- PWA -->
+<section id="pwa">
+  <h2>PWA: installable &amp; offline</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>📲 Install</h3>
+      <ul>
+        <li>Name "My Growth Space", short name "Growth Space"</li>
+        <li>Opens full-screen like a native app, in portrait</li>
+        <li>Install button in the app when the browser allows it</li>
+        <li>Install screenshots for phone and desktop</li>
+        <li>Shortcuts (long-press the icon): Mood, Journal, Habits</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🎨 Icons</h3>
+      <ul>
+        <li>Lavender-to-pink gradient logo with white sparkles</li>
+        <li>Sizes 64, 192 and 512 px</li>
+        <li>Maskable icon for Android's round and squircle shapes</li>
+        <li>Apple touch icon and favicon</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📴 Offline &amp; updates</h3>
+      <ul>
+        <li>All app files are cached on first visit (19 files, about 440 KB)</li>
+        <li>Every page works with no internet</li>
+        <li>Google Fonts are cached after the first load</li>
+        <li>A toast says "Ready to work offline" and offers Refresh when a new version is out</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Install on an Android phone</h3>
+    <ol class="steps">
+      <li>Deploy the app to an HTTPS address. Installing needs HTTPS; <code>localhost</code> only works on the same computer.</li>
+      <li>Open it in Chrome on the phone.</li>
+      <li>Tap <strong>Install</strong> in the app, or Chrome's menu → <strong>Install app</strong>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section id="design">
+  <h2>Design theme</h2>
+  <div class="card">
+    <div class="swatches">
+      <span class="sw"><i style="background:#efe7ff"></i>Lavender 100</span>
+      <span class="sw"><i style="background:#e0d4fc"></i>Lavender 200 · theme colour</span>
+      <span class="sw"><i style="background:#c9b6f5"></i>Lavender 300</span>
+      <span class="sw"><i style="background:#7c5fc9"></i>Lavender 600</span>
+      <span class="sw"><i style="background:#ffe4ec"></i>Blush 100</span>
+      <span class="sw"><i style="background:#fbb3c8"></i>Blush 300</span>
+      <span class="sw"><i style="background:#fffdf8"></i>Cream 50 · background</span>
+      <span class="sw"><i style="background:#f8eed8"></i>Cream 200</span>
+      <span class="sw"><i style="background:#3d3552"></i>Ink · text</span>
+    </div>
+    <ul style="margin-top:14px">
+      <li>Font: <strong>Poppins</strong></li>
+      <li>Soft rounded cards (20 px corners), gentle shadows and pastel gradients</li>
+      <li>Responsive: tested at desktop (1280 px) and phone (375 px) widths</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data">
+  <h2>Where your data is saved</h2>
+  <div class="card">
+    <p>Everything is saved in the browser's <strong>localStorage</strong> on your device. There's no server or account, so nothing leaves your device.</p>
+    <div class="table-scroll">
+      <table>
+        <tr><th>Storage key</th><th>Holds</th></tr>
+        <tr><td><code>mgs-goals</code></td><td>Goals and their steps</td></tr>
+        <tr><td><code>mgs-habits</code></td><td>The list of habits</td></tr>
+        <tr><td><code>mgs-habits-done</code></td><td>Which habits were done on which day</td></tr>
+        <tr><td><code>mgs-journal</code></td><td>Journal entries</td></tr>
+        <tr><td><code>mgs-mood</code></td><td>Mood check-ins by day</td></tr>
+        <tr><td><code>mgs-routine</code></td><td>Routine steps <span class="tag t-new">New</span></td></tr>
+        <tr><td><code>mgs-routine-done</code></td><td>Which routine steps were ticked on which day <span class="tag t-new">New</span></td></tr>
+      </table>
+    </div>
+    <p class="muted">Days use your local time zone, so "today" changes at your midnight, not at midnight UTC (5:30 am in India).</p>
+  </div>
+</section>
+
+<!-- TESTING -->
+<section id="testing">
+  <h2>Testing &amp; fixes</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>What was tested</h3>
+      <ul>
+        <li>Every page at desktop and phone sizes, including checks that nothing scrolls sideways</li>
+        <li>Adding, editing, deleting and ticking on each page, with saved data checked in localStorage</li>
+        <li>Production build (<code>npm run build</code>) and preview server</li>
+        <li>Offline: pages still load with the server switched off</li>
+        <li>Update flow: the "new version" toast and Refresh button</li>
+        <li>Lint (<code>npm run lint</code>): no errors</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Problems found and fixed</h3>
+      <ul>
+        <li>"Today" switched at 5:30 am because dates used UTC → switched to local dates</li>
+        <li>Summary cards were cramped on phones → stacked vertically</li>
+        <li>Habit day numbers were too faint → darker text</li>
+        <li>Journal page was 584 px wide on a 375 px phone → fixed the grid overflow</li>
+        <li>Mood buttons had no names for screen readers → added labels</li>
+        <li>Routine step names wrapped one word per line on phones → time moved under the name</li>
+        <li>"Up next" was cut off on phones → given its own full-width card</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GIT -->
+<section id="git">
+  <h2>Git history <span class="n">branch: main</span></h2>
+  <div class="card">
+    <div class="timeline">
+      <div class="tl"><strong><code>53f6745</code> Add Daily Routine Manager</strong><br><span class="muted">8 files changed: the Routine page, the step form, the routine hook, navigation and the dashboard "Up next" link.</span></div>
+      <div class="tl"><strong><code>17d4512</code> Add install screenshots to PWA manifest</strong><br><span class="muted">Phone and desktop screenshots for Android's richer install dialog.</span></div>
+      <div class="tl"><strong><code>6daa696</code> Initial commit: My Growth Space app</strong><br><span class="muted">Dashboard, Goals, Habits, Journal, Mood and PWA support.</span></div>
+    </div>
+    <p class="muted">All three commits are by Pragati, made on 9 December 2026. The Git name and email are set for this project only. No remote (such as GitHub) is set up yet.</p>
+  </div>
+</section>
+
+<!-- FILES -->
+<section id="files">
+  <h2>Project structure</h2>
+  <div class="card">
+<pre>My-Growth-Space/
+├── index.html              App shell, meta tags, Poppins font
+├── vite.config.js          React, Tailwind and PWA (manifest, offline cache)
+├── pwa-assets.config.js    Icon generator settings
+├── public/
+│   ├── logo.svg            Source logo
+│   ├── pwa-*.png, maskable-icon-512x512.png, apple-touch-icon…
+│   └── screenshots/        Install screenshots
+├── docs/
+│   └── my-growth-space-report.html   ← this report
+└── src/
+    ├── main.jsx, App.jsx   Start-up and page routes
+    ├── index.css           Tailwind and pastel theme
+    ├── pages/              Dashboard, Routine, Goals, Habits, Journal, Mood
+    ├── components/         Layout, Card, GoalCard, GoalForm, HabitForm,
+    │                       JournalEditor, MoodCheckIn, RoutineForm, UpdateToast
+    ├── hooks/              useLocalStorage, useGoals, useHabits, useJournal,
+    │                       useMood, useRoutine, useInstallPrompt
+    ├── data/               nav.js (menu), sample.js (starter data)
+    └── utils/date.js       Local date helpers</pre>
+  </div>
+</section>
+
+<!-- COMMANDS -->
+<section id="commands">
+  <h2>Commands</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Run while developing</h3>
+<pre>npm run dev</pre>
+      <p class="muted">Opens at http://localhost:5173 and updates as you edit. Restart it after adding new files so Tailwind picks up their styles.</p>
+    </div>
+    <div class="card">
+      <h3>Build &amp; preview the real app</h3>
+<pre>npm run build
+npm run preview</pre>
+      <p class="muted">Creates the <code>dist/</code> folder and serves it at http://localhost:4173, with offline mode switched on.</p>
+    </div>
+    <div class="card">
+      <h3>Check the code</h3>
+<pre>npm run lint</pre>
+    </div>
+    <div class="card">
+      <h3>Remake the icons</h3>
+<pre>npm run generate-icons</pre>
+      <p class="muted">Recreates every icon from <code>public/logo.svg</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <h2>Good to know</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Known, harmless items</h3>
+      <ul>
+        <li><strong>9 lint warnings</strong> about using today's date while drawing a page. That's intended here (the app needs today's date), and none are errors.</li>
+        <li><strong>4 "moderate" npm audit warnings</strong> in a build-only tool used by the PWA plugin. They never reach the app itself; fixing them would mean downgrading the plugin.</li>
+        <li><strong>Data is per address:</strong> the dev server (5173) and preview (4173) keep separate data.</li>
+        <li>A test goal ("Learn to play guitar") and a test habit ("Stretch for 5 minutes") from earlier testing are still in the dev data. Delete them in the app if you don't want them.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Possible next steps</h3>
+      <ul>
+        <li>Push the code to GitHub to back it up</li>
+        <li>Deploy it (for example to Vercel or Netlify) so it can be installed on your phone</li>
+        <li>Reminders or notifications for routine steps</li>
+        <li>Export and import your data as a backup</li>
+        <li>Dark mode</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>My Growth Space · project report · 9 December 2026</footer>
+</div>
+</body>
+</html>

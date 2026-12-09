@@ -7,7 +7,7 @@ import UpdateToast from './UpdateToast.jsx'
 function Brand() {
   return (
     <div className="flex items-center gap-2.5">
-      <img src="/logo.svg" alt="" className="h-9 w-9 shadow-sm rounded-xl" />
+      <img src={import.meta.env.VITE_LOGO_URL ?? '/logo.svg'} alt="" className="h-9 w-9 shadow-sm rounded-xl" />
       <span className="text-lg font-semibold text-lavender-700">My Growth Space</span>
     </div>
   )
