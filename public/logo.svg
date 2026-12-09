@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9b6f5"/>
+      <stop offset="1" stop-color="#fbb3c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- big sparkle -->
+  <path d="M256 112 Q272 240 400 256 Q272 272 256 400 Q240 272 112 256 Q240 240 256 112Z" fill="#ffffff"/>
+  <!-- small sparkle -->
+  <path d="M368 120 Q373 155 408 160 Q373 165 368 200 Q363 165 328 160 Q363 155 368 120Z" fill="#ffffff" opacity="0.9"/>
+  <!-- dot -->
+  <circle cx="152" cy="364" r="16" fill="#ffffff" opacity="0.85"/>
+</svg>

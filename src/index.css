@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* My Growth Space pastel theme — use as bg-lavender-200, text-blush-500, bg-cream-50, etc. */
+@theme {
+  --color-lavender-50: #f8f5ff;
+  --color-lavender-100: #efe8ff;
+  --color-lavender-200: #e0d4fc;
+  --color-lavender-300: #c9b6f5;
+  --color-lavender-400: #ad93ea;
+  --color-lavender-500: #9273d9;
+  --color-lavender-600: #7759bd;
+  --color-lavender-700: #5f4696;
+
+  --color-blush-50: #fff5f8;
+  --color-blush-100: #ffe8ef;
+  --color-blush-200: #ffd1df;
+  --color-blush-300: #fbb3c8;
+  --color-blush-400: #f48fae;
+  --color-blush-500: #e66f93;
+  --color-blush-600: #c95278;
+
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fdf8ec;
+  --color-cream-200: #f9f0da;
+  --color-cream-300: #f2e3c0;
+
+  --color-ink: #3d3552;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-cream-50 text-ink antialiased;
+  }
+}

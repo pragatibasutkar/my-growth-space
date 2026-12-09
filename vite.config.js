@@ -1,0 +1,61 @@
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { VitePWA } from 'vite-plugin-pwa'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      // Ask before switching to a new version, so nobody loses something they're typing.
+      registerType: 'prompt',
+      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
+      manifest: {
+        id: '/',
+        name: 'My Growth Space',
+        short_name: 'Growth Space',
+        description: 'Your calm corner for goals, habits, journaling and mood tracking.',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        orientation: 'portrait',
+        theme_color: '#e0d4fc',
+        background_color: '#fffdf8',
+        categories: ['lifestyle', 'productivity', 'health'],
+        icons: [
+          { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
+          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+        // Long-press the app icon on Android to jump straight to these.
+        shortcuts: [
+          { name: 'Check in mood', short_name: 'Mood', url: '/mood', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
+          { name: 'Write in journal', short_name: 'Journal', url: '/journal', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
+          { name: 'Today’s habits', short_name: 'Habits', url: '/habits', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
+        ],
+      },
+      workbox: {
+        // Save the whole app on the device so it opens without internet.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Any page (e.g. /mood) opens the app offline.
+        navigateFallback: '/index.html',
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            // The Poppins font from Google Fonts — keep a copy so it still looks right offline.
+            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
+      },
+    }),
+  ],
+})
