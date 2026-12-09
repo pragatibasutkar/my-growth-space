@@ -6,6 +6,7 @@ import useGoals, { goalProgress } from '../hooks/useGoals.js'
 import useHabits from '../hooks/useHabits.js'
 import useJournal from '../hooks/useJournal.js'
 import useMood from '../hooks/useMood.js'
+import useRoutine, { toMinutes, formatTime, useNowMinutes } from '../hooks/useRoutine.js'
 import { moods, affirmations } from '../data/sample.js'
 import { dateKey, todayKey } from '../utils/date.js'
 
@@ -37,6 +38,11 @@ export default function Dashboard() {
   const { entries, addEntry } = useJournal()
   const [note, setNote] = useState('')
   const { goals } = useGoals()
+  const routine = useRoutine()
+  const nowMin = useNowMinutes()
+  const routineToday = routine.itemsFor(new Date())
+  const routineDone = routineToday.filter((it) => routine.isDone(it.id, today)).length
+  const upNext = routineToday.find((it) => !routine.isDone(it.id, today) && toMinutes(it.time) + Math.max(it.duration, 1) > nowMin)
 
   const doneToday = (doneByDay[today] ?? []).filter((id) => habits.some((h) => h.id === id))
   const todayMood = moodOf(today)
@@ -89,6 +95,23 @@ export default function Dashboard() {
         </p>
         <h1 className="mt-1 text-2xl font-semibold text-lavender-700 sm:text-3xl">{greeting()} ✨</h1>
         <p className="mt-1 text-ink/70">Here’s your growth space for today.</p>
+        {routineToday.length > 0 && (
+          <Link
+            to="/routine"
+            className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm shadow-sm ring-1 ring-lavender-100 transition hover:ring-lavender-300"
+          >
+            <span className="shrink-0 font-medium text-lavender-600">{upNext ? 'Up next' : 'Routine'}</span>
+            <span className="truncate text-ink/80">
+              {upNext
+                ? `${upNext.emoji} ${upNext.label} · ${formatTime(upNext.time)}`
+                : routineDone === routineToday.length
+                  ? `All ${routineToday.length} steps done today 🎉`
+                  : 'Nothing else planned today 🌙'}
+            </span>
+            <span className="shrink-0 text-xs text-ink/50">{routineDone}/{routineToday.length}</span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-lavender-500" />
+          </Link>
+        )}
       </div>
 
       {/* Stats */}

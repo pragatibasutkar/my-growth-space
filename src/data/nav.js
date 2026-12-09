@@ -1,9 +1,11 @@
-import { LayoutDashboard, Target, CheckCircle2, BookHeart, Smile } from 'lucide-react'
+import { LayoutDashboard, AlarmClock, Target, CheckCircle2, BookHeart, Smile } from 'lucide-react'
 
+// `short` is used in the phone's bottom bar, where space is tight.
 export const navItems = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, blurb: 'Your day at a glance.' },
-  { to: '/goals', label: 'Goals', icon: Target, blurb: 'Set goals, break them into steps and watch them grow.' },
-  { to: '/habits', label: 'Habits', icon: CheckCircle2, blurb: 'Build small daily habits and keep your streaks alive.' },
-  { to: '/journal', label: 'Journal', icon: BookHeart, blurb: 'Write freely, reflect, and look back on your journey.' },
-  { to: '/mood', label: 'Mood', icon: Smile, blurb: 'Check in with yourself and spot patterns over time.' },
+  { to: '/', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
+  { to: '/routine', label: 'Routine', icon: AlarmClock },
+  { to: '/goals', label: 'Goals', icon: Target },
+  { to: '/habits', label: 'Habits', icon: CheckCircle2 },
+  { to: '/journal', label: 'Journal', icon: BookHeart },
+  { to: '/mood', label: 'Mood', icon: Smile },
 ]

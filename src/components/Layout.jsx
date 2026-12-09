@@ -73,19 +73,19 @@ export default function Layout() {
 
       {/* Bottom nav — phones */}
       <nav className="fixed inset-x-0 bottom-0 z-10 flex justify-around border-t border-lavender-100 bg-white/85 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur md:hidden">
-        {navItems.map(({ to, label, icon: Icon }) => (
+        {navItems.map(({ to, label, short, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             end={to === '/'}
             className={({ isActive }) =>
-              `flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
+              `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition ${
                 isActive ? 'text-lavender-600' : 'text-ink/50'
               }`
             }
           >
             <Icon className="h-5 w-5" />
-            {label}
+            {short ?? label}
           </NavLink>
         ))}
       </nav>

@@ -9,6 +9,41 @@ export const sampleHabits = [
   { id: 'sleep', label: 'In bed by 11 pm', emoji: '🌙' },
 ]
 
+// ---- Daily routine ----
+// days: weekdays the item happens on (0 = Sunday … 6 = Saturday). Empty = every day.
+const WEEKDAYS = [1, 2, 3, 4, 5]
+const WEEKEND = [0, 6]
+
+export const sampleRoutine = [
+  { id: 'r1', label: 'Wake up & drink water', emoji: '💧', time: '06:30', duration: 5, days: [] },
+  { id: 'r2', label: 'Morning stretch', emoji: '🧘', time: '06:45', duration: 15, days: [] },
+  { id: 'r3', label: 'Shower & get ready', emoji: '🚿', time: '07:15', duration: 20, days: [] },
+  { id: 'r4', label: 'Healthy breakfast', emoji: '🥣', time: '07:45', duration: 20, days: [] },
+  { id: 'r5', label: 'Plan the day', emoji: '📝', time: '08:30', duration: 10, days: WEEKDAYS },
+  { id: 'r6', label: 'Hobby & self-care time', emoji: '🎨', time: '10:00', duration: 60, days: WEEKEND },
+  { id: 'r7', label: 'Lunch & a short walk', emoji: '🥗', time: '13:00', duration: 30, days: [] },
+  { id: 'r8', label: 'Focus block', emoji: '📚', time: '16:00', duration: 60, days: WEEKDAYS },
+  { id: 'r9', label: 'Dinner', emoji: '🍲', time: '19:00', duration: 30, days: [] },
+  { id: 'r10', label: 'Journal & reflect', emoji: '✍️', time: '21:00', duration: 10, days: [] },
+  { id: 'r11', label: 'Screen-free wind down', emoji: '📵', time: '21:30', duration: 30, days: [] },
+  { id: 'r12', label: 'Lights out', emoji: '🌙', time: '22:30', duration: 0, days: [] },
+]
+
+export const routineEmojis = ['☀️', '💧', '🧘', '🚿', '🥣', '📝', '💼', '📚', '🥗', '🚶‍♀️', '🏃‍♀️', '🎨', '🍲', '✍️', '📵', '🛁', '🌙', '💊', '🧹', '🎧', '☕', '🙏', '📞', '🪴']
+
+export const routineDurations = [0, 5, 10, 15, 20, 30, 45, 60, 90, 120]
+
+// Weekday chips shown Monday-first. `day` matches Date.getDay().
+export const weekdayChips = [
+  { day: 1, short: 'M', label: 'Mon' },
+  { day: 2, short: 'T', label: 'Tue' },
+  { day: 3, short: 'W', label: 'Wed' },
+  { day: 4, short: 'T', label: 'Thu' },
+  { day: 5, short: 'F', label: 'Fri' },
+  { day: 6, short: 'S', label: 'Sat' },
+  { day: 0, short: 'S', label: 'Sun' },
+]
+
 export const journalTags = ['Gratitude', 'Reflection', 'Win', 'Lesson', 'Idea', 'Feelings']
 
 export const journalPrompts = [
